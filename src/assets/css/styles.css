@@ -1197,3 +1197,109 @@ img {
     zoom: 1.3;
   }
 }
+/* Enhanced 3D effects */
+.products__card {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.products__card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+/* Parallax elements */
+.home__coffee,
+.home__bean-1,
+.home__bean-2,
+.home__ice-1,
+.home__ice-2,
+.home__leaf {
+  transition: transform 0.1s ease-out;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced button effects */
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.5s;
+}
+
+.button:hover::before {
+  left: 100%;
+}
+
+/* Floating animation for home elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.home__coffee {
+  animation: float 5s ease-in-out infinite;
+}
+
+.home__bean-1 {
+  animation: float 4s ease-in-out infinite 1s;
+}
+
+.home__bean-2 {
+  animation: float 4.5s ease-in-out infinite 0.5s;
+}
+
+.home__ice-1 {
+  animation: float 3.5s ease-in-out infinite 0.7s;
+}
+
+.home__ice-2 {
+  animation: float 4.2s ease-in-out infinite 0.3s;
+}
+
+.home__leaf {
+  animation: float 6s ease-in-out infinite 1.2s;
+}
+
+/* Scroll up button animation */
+.scrollup {
+  transition: all 0.3s;
+}
+
+.scrollup.show-scroll {
+  bottom: 3rem;
+}
+
+/* Loading animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.section {
+  animation: fadeInUp 1s ease-out;
+}

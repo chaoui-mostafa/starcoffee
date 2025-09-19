@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { RiCloseLargeLine, RiApps2Fill } from 'react-icons/ri';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -12,28 +13,33 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="header" id="header">
+    <header className={`header ${isScrolled ? 'shadow-header' : ''}`} id="header">
       <nav className="nav container">
-        <a href="#" className="nav__logo">STARCOFFEE</a>
+        <a href="#home" className="nav__logo">STARCOFFEE</a>
 
         <div className={`nav__menu ${isMenuOpen ? 'show-menu' : ''}`} id="nav-menu">
           <ul className="nav__list">
-            <li>
-              <a href="#home" className="nav__link active-link" onClick={closeMenu}>HOME</a>
-            </li>
-            <li>
-              <a href="#popular" className="nav__link" onClick={closeMenu}>POPULAR</a>
-            </li>
-            <li>
-              <a href="#about" className="nav__link" onClick={closeMenu}>ABOUT US</a>
-            </li>
-            <li>
-              <a href="#products" className="nav__link" onClick={closeMenu}>PRODUCTS</a>
-            </li>
-            <li>
-              <a href="#contact" className="nav__link" onClick={closeMenu}>CONTACT</a>
-            </li>
+            {['home', 'popular', 'about', 'products', 'contact'].map((item) => (
+              <li key={item}>
+                <a 
+                  href={`#${item}`} 
+                  className="nav__link" 
+                  onClick={closeMenu}
+                >
+                  {item.toUpperCase()}
+                </a>
+              </li>
+            ))}
           </ul>
 
           <div className="nav__close" id="nav-close" onClick={closeMenu}>

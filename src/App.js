@@ -8,10 +8,14 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import { useScrollEffects } from './hooks/useScrollEffects';
+import { useSwiperAnimation } from './hooks/useSwiperAnimation';
+import { use3DEffects } from './hooks/use3DEffects';
 import './assets/css/styles.css';
 
 function App() {
   useScrollEffects();
+  useSwiperAnimation();
+  use3DEffects();
 
   return (
     <div className="App">
