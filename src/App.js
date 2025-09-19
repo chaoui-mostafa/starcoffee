@@ -15,32 +15,34 @@ import { use3DEffects } from './hooks/use3DEffects';
 import './assets/css/styles.css';
 
 function App() {
-  const [isAdmin, setIsAdmin] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(window.location.hash === '#admin');
 
   useScrollEffects();
   useSwiperAnimation();
   use3DEffects();
 
   const handleLogin = (success) => {
-    setIsLoggedIn(success);
+    if (success) {
+      setIsLoggedIn(true);
+    }
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
   };
 
-  // Add admin link to footer or create a secret admin access
-  const showAdminButton = window.location.hash === '#admin';
-
+  // ✅ إذا admin دخل
   if (isLoggedIn) {
     return <AdminDashboard onLogout={handleLogout} />;
   }
 
-  if (showAdminButton) {
+  // ✅ إذا خاصو login
+  if (showAdmin) {
     return <AdminLogin onLogin={handleLogin} />;
   }
 
+  // ✅ الواجهة العادية
   return (
     <div className="App">
       <Header />
@@ -53,24 +55,26 @@ function App() {
       </main>
       <Footer />
       <ScrollToTop />
-      
-      {/* Secret admin access - can be hidden in production */}
+
+      {/* زر سري لفتح صفحة admin */}
       {window.location.hash === '#admin' && (
-        <div style={{
-          position: 'fixed',
-          bottom: '20px',
-          right: '20px',
-          zIndex: 1000
-        }}>
-          <button 
-            onClick={() => window.location.reload()}
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '20px',
+            right: '20px',
+            zIndex: 1000,
+          }}
+        >
+          <button
+            onClick={() => setShowAdmin(true)}
             style={{
               padding: '10px 15px',
               background: '#667eea',
               color: 'white',
               border: 'none',
               borderRadius: '5px',
-              cursor: 'pointer'
+              cursor: 'pointer',
             }}
           >
             Admin Login
